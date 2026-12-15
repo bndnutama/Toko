@@ -1,0 +1,129 @@
+{% extends "pos/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block extra_head %}
+<style>
+    .login-container {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        background: #ffffff;
+        border: 1px solid var(--pos-card-border, #e2e8f0);
+        border-radius: 1.25rem;
+        box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08);
+        padding: 2.5rem 2rem;
+    }
+
+    .login-icon-box {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+        color: #ffffff;
+        font-size: 1.75rem;
+        box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Penyesuaian Style Otomatis untuk {{ form.as_p }} */
+    .login-card form p {
+        margin-bottom: 1.25rem;
+    }
+
+    .login-card form label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #0f172a;
+        margin-bottom: 0.4rem;
+    }
+
+    .login-card form input[type="text"],
+    .login-card form input[type="password"] {
+        width: 100%;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.95rem;
+        color: #0f172a;
+        transition: all 0.2s ease;
+    }
+
+    .login-card form input[type="text"]:focus,
+    .login-card form input[type="password"]:focus {
+        background-color: #ffffff;
+        border-color: #2563eb;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .btn-pos-login {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        border: none;
+        color: #ffffff;
+        border-radius: 0.75rem;
+        font-weight: 700;
+        padding: 0.8rem 1rem;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        transition: all 0.2s ease;
+        margin-top: 0.5rem;
+    }
+
+    .btn-pos-login:hover {
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+        transform: translateY(-1px);
+    }
+
+    .info-box {
+        background-color: #eff6ff;
+        border: 1px solid #dbeafe;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: #1e40af;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center login-container">
+    <div class="col-12 col-md-8 col-lg-5 col-xl-4">
+        
+        <div class="login-card">
+            <!-- LOGO / IKON KASIR -->
+            <div class="login-icon-box">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <h4 class="fw-bold text-center text-dark mb-1">Masuk Kasir</h4>
+            <p class="text-muted text-center small mb-4">Silakan masuk untuk mengakses sistem POS</p>
+
+            <!-- FORM LOGIN -->
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                
+                <button type="submit" class="btn btn-pos-login w-100 fs-6">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                </button>
+            </form>
+
+            <!-- CATATAN INFORMASI -->
+            <div class="info-box text-center small mt-4">
+                <i class="bi bi-info-circle me-1"></i> Akun dibuat melalui perintah <code>createsuperuser</code>.
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

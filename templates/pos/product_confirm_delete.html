@@ -1,0 +1,102 @@
+{% extends "pos/base.html" %}
+
+{% block title %}Hapus Produk{% endblock %}
+
+{% block extra_head %}
+<style>
+    .delete-container {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .delete-card {
+        background: #ffffff;
+        border: 1px solid var(--pos-card-border, #e2e8f0);
+        border-radius: 1.25rem;
+        box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.08);
+        padding: 2.5rem 2rem;
+    }
+
+    .delete-icon-box {
+        width: 64px;
+        height: 64px;
+        background: #ffe4e6;
+        color: #e11d48;
+        border-radius: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+        font-size: 1.85rem;
+    }
+
+    .btn-pos-danger {
+        background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+        border: none;
+        color: #ffffff;
+        border-radius: 0.75rem;
+        font-weight: 700;
+        padding: 0.75rem 1.25rem;
+        box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+        transition: all 0.2s ease;
+    }
+
+    .btn-pos-danger:hover {
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+        transform: translateY(-1px);
+    }
+
+    .btn-pos-outline {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #64748b;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        padding: 0.75rem 1.25rem;
+        transition: all 0.2s ease;
+    }
+
+    .btn-pos-outline:hover {
+        background-color: #f8fafc;
+        color: #0f172a;
+        border-color: #cbd5e1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center delete-container">
+    <div class="col-12 col-md-8 col-lg-5 col-xl-4">
+        
+        <div class="delete-card text-center">
+            <!-- IKON PERINGATAN HAPUS -->
+            <div class="delete-icon-box">
+                <i class="bi bi-trash3-fill"></i>
+            </div>
+
+            <h4 class="fw-bold text-dark mb-2">Hapus Produk?</h4>
+            <p class="text-muted small mb-4">
+                Apakah Anda yakin ingin menghapus produk <strong class="text-dark">"{{ product.name }}"</strong>? Tindakan ini tidak dapat dibatalkan.
+            </p>
+
+            <!-- FORM KONFIRMASI -->
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex gap-2 justify-content-center">
+                    <button type="submit" class="btn btn-pos-danger flex-fill">
+                        <i class="bi bi-trash me-1"></i> Ya, Hapus
+                    </button>
+                    
+                    <a href="{% url 'product_list' %}" class="btn btn-pos-outline flex-fill text-decoration-none">
+                        Batal
+                    </a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
