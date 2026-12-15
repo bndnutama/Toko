@@ -2,7 +2,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-4jq24$*yz1=t&iotm(^q%o)f4t*qb3uvk@wpos%)axknrv3s*p'
-DEBUG = True
+DEBUG = False
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "*", "moicap.mylibraryy.my.id"]
 CSRF_TRUSTED_ORIGINS = ["https://moicap.mylibraryy.my.id"]
 
